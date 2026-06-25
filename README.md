@@ -1,22 +1,23 @@
-# 1. Check current launcher
+# c-switch
 
-cat ~/.c-switch/current/google-chrome
+A simple and fast Chrome version manager for Linux.
 
-# 2. Replace it with a guaranteed working one
+Switch between different Chrome versions easily — great for web developers, testers, and people who need to test sites on older/newer Chrome builds.
 
-cat << 'EOF' > ~/.c-switch/current/google-chrome
-#!/bin/sh
+### Features
 
-# c-switch launcher - Sandbox fix for old Chrome on Ubuntu
+- Install Chrome 70+
+- Fast switching with `use`
+- Background launch support
+- Small desktop widget (movable window)
+- Clean per-version profiles
+- Remove old versions easily
 
-exec "/home/kushal/.c-switch/versions/120.0.6046.0/chrome-linux64/chrome" \
- --user-data-dir="$HOME/.c-switch/profiles/120.0.6046.0" \
-  --no-first-run \
-  --disable-update \
-  --disable-sync \
-  --disable-setuid-sandbox \
-  --no-sandbox \
-  "$@"
-EOF
+### Installation
 
-chmod +x ~/.c-switch/current/google-chrome
+```bash
+go install github.com/KushalNaral/c-switch@latest
+# or build from source
+go build -o c-switch .
+sudo mv c-switch /usr/local/bin/
+```
